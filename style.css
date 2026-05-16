@@ -1,7 +1,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #4A90E2, #6EC6FF);
+    background: linear-gradient(135deg, #64b81b, #cd752d);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -31,7 +31,7 @@ body {
 /* Títulos */
 .logo {
     font-size: 40px;
-    color: #4A90E2;
+    color: #333;
     margin-bottom: 10px;
 }
 
@@ -56,14 +56,14 @@ button {
     font-size: 18px;
     border-radius: 12px;
     border: none;
-    background-color: #4A90E2;
+    background-color: #93a83e;
     color: white;
     cursor: pointer;
     transition: 0.2s;
 }
 
 button:hover {
-    background-color: #357ABD;
+    background-color: #93a83e;
     transform: scale(1.03);
 }
 
