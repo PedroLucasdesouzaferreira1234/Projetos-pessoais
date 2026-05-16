@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidar+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- TELA INICIAL -->
+    <div id="tela-inicial" class="tela ativa">
+        <h1 class="logo">Cuidar+</h1>
+        <p class="subtitulo">Cuidando da sua memória com carinho 💙</p>
+
+        <button onclick="irParaExercicio()">🧠 Exercício de Memória</button>
+        <button>💊 Lembrete de Remédio</button>
+        <button>💬 Falar com Terapeuta</button>
+    </div>
+
+    <!-- TELA EXERCÍCIO -->
+    <div id="tela-exercicio" class="tela">
+        <h2>Memorize a palavra:</h2>
+        <h1 id="palavra" class="palavra"></h1>
+
+        <button onclick="mostrarPergunta()">Continuar</button>
+
+        <div id="pergunta" class="escondido">
+            <p>Qual era a palavra?</p>
+            <button></button>
+            <button></button>
+            <button></button>
+        </div>
+
+        <button class="voltar" onclick="voltarInicio()">⬅ Voltar</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
