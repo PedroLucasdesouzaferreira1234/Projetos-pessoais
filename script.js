@@ -1,109 +1,68 @@
-let palavras = ["CASA", "BOLA", "GATO", "SOL", "LIVRO"];
+// LINK DE AGENDAMENTO EXTERNO (SUBSTITUA PELO SEU LINK REAL)
+const AGENDA_LINK_PADRAO = "https://calendly.com/seu-terapeuta/consulta-online";
 
-let palavraAtual = "";
-
-// Ir para tela de exercício
-function irParaExercicio() {
-
-    document
-        .getElementById("tela-inicial")
-        .classList.remove("ativa");
-
-    document
-        .getElementById("tela-exercicio")
-        .classList.add("ativa");
-
-    novaRodada();
+// Função que redireciona para a agenda
+function redirecionarParaAgenda(terapeutaNome = null) {
+  let link = AGENDA_LINK_PADRAO;
+  if (terapeutaNome) {
+    // Você pode personalizar o link com base no terapeuta, se desejar
+    console.log(`Agendamento solicitado para terapeuta: ${terapeutaNome}`);
+    // Exemplo: link = `https://calendly.com/seu-terapeuta/${terapeutaNome.toLowerCase().replace(/ /g, '-')}`;
+  }
+  window.open(link, "_blank");
+  alert("Você será redirecionado para nossa plataforma de agendamento. Escolha a data e o profissional desejado.");
 }
 
-// Voltar para tela inicial
-function voltarInicio() {
+// Aguarda o DOM carregar
+document.addEventListener("DOMContentLoaded", function() {
 
-    document
-        .getElementById("tela-exercicio")
-        .classList.remove("ativa");
+  // Botão Hero
+  const heroBtn = document.getElementById("heroAgendarBtn");
+  if (heroBtn) heroBtn.addEventListener("click", () => redirecionarParaAgenda());
 
-    document
-        .getElementById("tela-inicial")
-        .classList.add("ativa");
-}
+  // Botão do menu de navegação
+  const navBtn = document.getElementById("agendarNavBtn");
+  if (navBtn) navBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    redirecionarParaAgenda();
+  });
 
-// Criar nova rodada
-function novaRodada() {
+  // Botão flutuante
+  const floatBtn = document.getElementById("floatAgendarBtn");
+  if (floatBtn) floatBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    redirecionarParaAgenda();
+  });
 
-    let indice =
-        Math.floor(Math.random() * palavras.length);
+  // Botões dos cards de terapeutas
+  const cardButtons = document.querySelectorAll(".btn-agendar-card");
+  cardButtons.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const terapeuta = btn.getAttribute("data-terapeuta") || "terapeuta";
+      redirecionarParaAgenda(terapeuta);
+    });
+  });
 
-    palavraAtual = palavras[indice];
+  // Formulário de contato (apenas simulação)
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Mensagem enviada! Em breve retornamos seu contato. 💚");
+      contactForm.reset();
+    });
+  }
 
-    document
-        .getElementById("palavra")
-        .innerText = palavraAtual;
-
-    document
-        .getElementById("palavra")
-        .style.display = "block";
-
-    document
-        .getElementById("pergunta")
-        .classList.add("escondido");
-}
-
-// Mostrar pergunta
-function mostrarPergunta() {
-
-    document
-        .getElementById("palavra")
-        .style.display = "none";
-
-    document
-        .getElementById("pergunta")
-        .classList.remove("escondido");
-
-    let botoes =
-        document.querySelectorAll("#pergunta button");
-
-    let opcoes = [palavraAtual];
-
-    // Criar opções diferentes
-    while (opcoes.length < 3) {
-
-        let palavraAleatoria =
-            palavras[Math.floor(Math.random() * palavras.length)];
-
-        if (!opcoes.includes(palavraAleatoria)) {
-            opcoes.push(palavraAleatoria);
-        }
-    }
-
-    // Embaralhar opções
-    opcoes.sort(() => Math.random() - 0.5);
-
-    // Colocar opções nos botões
-    for (let i = 0; i < botoes.length; i++) {
-
-        botoes[i].innerText = opcoes[i];
-
-        botoes[i].setAttribute(
-            "onclick",
-            `verificarResposta('${opcoes[i]}')`
-        );
-    }
-}
-
-// Verificar resposta
-function verificarResposta(resposta) {
-
-    if (resposta === palavraAtual) {
-
-        novaRodada();
-
-    } else {
-
-        alert(
-            "Tudo bem! Vamos voltar ao início e tentar novamente 💙"
-        );
-
-        voltarInicio();
-    }
-}
+  // Scroll suave para links internos que começam com #
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === "#") return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+});
